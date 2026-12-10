@@ -182,7 +182,448 @@ var SLOW_RATE = 0.6;      // 所有AI朗讀示範的固定速度（語音合成�
 var AUDIO_RATE = 0.75;    // 若使用錄音檔，播放速度
 var AUDIO_FILES = false;  // 有 audio/詞語.mp3 錄音檔時改為 true
 
-var RAW = `漫談|màn tán
+/* ---------- 詞庫（格式：漢字|拼音；各類別的分類由拼音自動判斷） ---------- */
+var RAW = `耐性|nài xìng
+信手拈來|xìn shǒu niān lái
+堡壘|bǎo lěi
+氣餒|qì něi
+經驗|jīng yàn
+籠罩|lǒng zhào
+寒翠橋|hán cuì qiáo
+淙淙的|cóng cóng de
+草豐林茂|cǎo fēng lín mào
+交錯流瀉|jiāo cuò liú xiè
+跳躍着|tiào yuè zhe
+山鳴谷應|shān míng gǔ yìng
+安詳厚重|ān xiáng hòu zhòng
+寧靜|níng jìng
+慶雲寺|qìng yún sì
+借宿|jiè sù
+萬籟俱寂|wàn lài jù jì
+輕柔|qīng róu
+早期|zǎo qī
+促成|cù chéng
+自然|zì rán
+南部|nán bù
+旱作|hàn zuò
+農作物|nóng zuò wù
+種植|zhòng zhí
+寬廣|kuān guǎng
+即便|jí biàn
+匆忙|cōng máng
+一刹那|yī chà nà
+溫暖|wēn nuǎn
+老百姓|lǎo bǎi xìng
+天南地北|tiān nán dì běi
+三山五嶽|sān shān wǔ yuè
+蔚藍色|wèi lán sè
+廣闊壯觀|guǎng kuò zhuàng guān
+黃綠相間|huáng lǜ xiāng jiàn
+縱橫其間|zòng héng qí jiān
+足以|zú yǐ
+震撼|zhèn hàn
+中華民族|zhōng huá mín zú
+雖然|suī rán
+此刻|cǐ kè
+張擇端|zhāng zé duān
+汴梁|biàn liáng
+熱鬧|rè nao
+保存|bǎo cún
+生意人|shēng yi rén
+長鬍子|cháng hú zi
+悠閒|yōu xián
+溜達|liū da
+一寸|yī cùn
+意思|yì si
+情景|qíng jǐng
+一乘轎子|yī shèng jiào zi
+緊急|jǐn jí
+拽住|zhuài zhù
+馬籠頭|mǎ lóng tou
+名字|míng zi
+計算|jì suàn
+工作人員|gōng zuò rén yuán
+議論|yì lùn
+襯衣|chèn yī
+工資|gōng zī
+很滿足|hěn mǎn zú
+淡泊名利|dàn bó míng lì
+踏實做人|tà shi zuò rén
+身板硬朗|shēn bǎnr yìng lang
+人民|rén mín
+年齡|nián líng
+豐富|fēng fù
+那些|nà xiē
+喪失|sàng shī
+苦難|kǔ nàn
+無形間|wú xíng jiān
+草木|cǎo mù
+上溯|shàng sù
+存在|cún zài
+奇風異俗|qí fēng yì sú
+加惠於|jiā huì yú
+自古以來|zì gǔ yǐ lái
+農曆|nóng lì
+鹽官鎮|yán guān zhèn
+隨着|suí zhe
+悶雷滾動|mèn léi gǔn dòng
+橫貫江面|héng guàn jiāng miàn
+浩浩蕩蕩|hào hào dàng dàng
+湧來|yǒng lái
+夕陽|xī yáng
+燃燒|rán shāo
+橘紅色|jú hóng sè
+晚霞|wǎn xiá
+染成|rǎn chéng
+壯觀|zhuàng guān
+湧起|yǒng qǐ
+肅穆|sù mù
+蒼穹|cāng qióng
+晉祠|jìn cí
+徑幽香遠|jìng yōu xiāng yuǎn
+草木蕭疏|cǎo mù xiāo shū
+拾級登山|shè jí dēng shān
+蒼勁|cāng jìng
+皺裂|zhòu liè
+松柏槐柳|sōng bǎi huái liǔ
+壯士托天|zhuàng shì tuō tiān
+左扭柏|zuǒ niǔ bǎi
+難老泉|nán lǎo quán
+散金碎玉|sǎn jīn suì yù
+崎嶇|qí qū
+洗澡|xǐ zǎo
+內設|nèi shè
+嗓門兒|sǎng ménr
+泰山極頂|tài shān jí dǐng
+萬里長空|wàn lǐ cháng kōng
+雲彩絲兒|yún cǎi sīr
+素常|sù cháng
+五嶽獨尊|wǔ yuè dú zūn
+規模驚人|guī mó jīng rén
+岱宗坊|dài zōng fāng
+萬山叢中|wàn shān cóng zhōng
+呂祖殿|lǚ zǔ diàn
+明塑|míng sù
+呂洞賓|lǚ dòng bīn
+姿態神情|zī tài shén qíng
+脫口讚嘆|tuō kǒu zàn tàn
+綠陰森森|lǜ yīn sēn sēn
+露面|lòu miàn
+對松山|duì sōng shān
+年紀|nián jì
+權當|quán dāng
+屋子|wū zi
+那麼|nà me
+雷達|léi dá
+高速列車|gāo sù liè chē
+追蹤|zhuī zōng
+信號|xìn hào
+司機|sī jī
+時速|shí sù
+實現|shí xiàn
+能見度|néng jiàn dù
+傳輸|chuán shū
+計算機|jì suàn jī
+石子兒|shí zǐr
+氯化鈉|lǜ huà nà
+組成|zǔ chéng
+氯化鉀|lǜ huà jiǎ
+組織|zǔ zhī
+碳酸鹽|tàn suān yán
+新陳代謝|xīn chén dài xiè
+磷酸鹽|lín suān yán
+脆弱|cuì ruò
+舉足輕重|jǔ zú qīng zhòng
+任憑|rèn píng
+文字|wén zì
+創造|chuàng zào
+稿子|gǎo zi
+記載|jì zǎi
+論說文|lùn shuō wén
+橋樑|qiáo liáng
+所想|suǒ xiǎng
+選擇|xuǎn zé
+所感|suǒ gǎn
+創作|chuàng zuò
+增減|zēng jiǎn
+難忘|nán wàng
+背誦|bèi sòng
+女教師|nǚ jiào shī
+寫字|xiě zì
+糟糕|zāo gāo
+知名人士|zhī míng rén shì
+冷氣機|lěng qì jī
+人類|rén lèi
+獲此殊榮|huò cǐ shū róng
+塑膠袋|sù liào dài
+東南亞|dōng nán yà
+家族|jiā zú
+造成|zào chéng
+焚燒處理|fén shāo chǔ lǐ
+實事求是|shí shì qiú shì
+酸奶杯|suān nǎi bēi
+風箏|fēng zheng
+臘月|là yuè
+忍不住|rěn bu zhù
+氣象|qì xiàng
+雜拌兒|zá bànr
+擦黑兒|cā hēir
+榛子|zhēn zi
+掃除|sǎo chú
+充足|chōng zú
+餃子|jiǎo zi
+婀娜|ē nuó
+著了魔|zháo le mó
+節奏|jié zòu
+金碧輝煌|jīn bì huī huáng
+女主角|nǚ zhǔ jué
+矯健|jiǎo jiàn
+水袖|shuǐ xiù
+唐招提寺|táng zhāo tí sì
+蓮蓬纍纍|lián peng léi léi
+蓮子|lián zǐ
+親切|qīn qiè
+結識|jié shí
+昂然挺立|áng rán tǐng lì
+奈良|nài liáng
+浪濤|làng tāo
+哪怕|nǎ pà
+志向|zhì xiàng
+山再青|shān zài qīng
+水再秀|shuǐ zài xiù
+景致|jǐng zhì
+羈絆|jī bàn
+慶幸|qìng xìng
+老當益壯|lǎo dāng yì zhuàng
+學習|xué xí
+爭取|zhēng qǔ
+境界|jìng jiè
+綠漆|lǜ qī
+橫檻|héng jiàn
+栽滿|zāi mǎn
+昆明湖|kūn míng hú
+景色|jǐng sè
+蔥鬱|cōng yù
+樹叢|shù cóng
+著名|zhù míng
+天壇|tiān tán
+跟隨|gēn suí
+輝煌|huī huáng
+耳熟能詳|ěr shú néng xiáng
+雜技|zá jì
+這裏|zhè lǐ
+頑強拼搏|wán qiáng pīn bó
+熟練掌握|shú liàn zhǎng wò
+盼望|pàn wàng
+嫩嫩的|nèn nèn de
+青草味兒|qīng cǎo wèir
+醞釀|yùn niàng
+小草兒|xiǎo cǎor
+傍晚|bàng wǎn
+挪移|nuó yí
+凝然|níng rán
+溜走|liū zǒu
+吹散|chuī sàn
+赤裸裸|chì luǒ luǒ
+告訴|gào su
+林蔭路|lín yīn lù
+躡足前行|niè zú qián xíng
+猛烈|měng liè
+石子|shí zǐ
+驚恐萬狀|jīng kǒng wàn zhuàng
+淒慘|qī cǎn
+戰慄|zhàn lì
+龐大|páng dà
+驚慌失措|jīng huāng shī cuò
+森林|sēn lín
+水旱災害|shuǐ hàn zāi hài
+農諺|nóng yàn
+能吞能吐|néng tūn néng tǔ
+二氧化碳|èr yǎng huà tàn
+總調度|zǒng diào dù
+生態環境|shēng tài huán jìng
+洪澇|hóng lào
+荒山|huāng shān
+黑色|hēi sè
+淤泥|yū ní
+一條縫|yī tiáo fèngr
+翠綠|cuì lǜ
+絲瓜|sī guā
+高樓|gāo lóu
+蹲着|dūn zhe
+樸素|pǔ sù
+綠蔭|lǜ yīn
+幾場春雨|jǐ cháng chūn yǔ
+鮮嫩|xiān nèn
+成群|chéng qún
+照例|zhào lì
+肯定|kěn dìng
+覓食|mì shí
+聳着|sǒng zhe
+婦女|fù nǚ
+一簇|yī cù
+似乎|sì hū
+做窩|zuò wō
+早晨|zǎo chen
+尊敬|zūn jìng
+感情|gǎn qíng
+印象|yìn xiàng
+田壟|tián lǒng
+耕牛|gēng niú
+呆了|dāi le
+深褐色|shēn hè sè
+鬆土|sōng tǔ
+農閒|nóng xián
+嫩草|nèn cǎo
+奶奶|nǎi nai
+沉重|chén zhòng
+患病|huàn bìng
+將心比心|jiāng xīn bǐ xīn
+征服|zhēng fú
+不自量力|bù zì liàng lì
+沾沾自喜|zhān zhān zì xǐ
+自傲|zì ào
+閃光|shǎn guāng
+甘肅省|gān sù shěng
+敦煌市|dūn huáng shì
+三危山|sān wēi shān
+東麓|dōng lù
+規模宏偉|guī mó hóng wěi
+塑像|sù xiàng
+慈眉善目|cí méi shàn mù
+奏樂|zòu yuè
+演雜技|yǎn zá jì
+輕撥銀弦|qīng bō yín xián
+彩帶飄拂|cǎi dài piāo fú
+精美動人|jīng měi dòng rén
+明朝末年|míng cháo mò nián
+走遍|zǒu biàn
+觀察|guān chá
+簡略|jiǎn lüè
+相互矛盾|xiāng hù máo dùn
+大量|dà liàng
+攀險峰|pān xiǎn fēng
+疲勞|pí láo
+當日見聞|dāng rì jiàn wén
+荒野露宿|huāng yě lù sù
+燃松拾穗|rán sōng shí suì
+走筆為記|zǒu bǐ wéi jì
+盜匪橫行|dào fěi héng xíng
+難耐|nán nài
+遭遇|zāo yù
+造紙術|zào zhǐ shù
+祖先|zǔ xiān
+記錄|jì lù
+繩子|shéng zi
+蠶絲|cán sī
+蠶繭|cán jiǎn
+製作|zhì zuò
+蔡倫|cài lún
+積累|jī lěi
+搗爛成漿|dǎo làn chéng jiāng
+撈出來|lāo chū lái
+滿足|mǎn zú
+建成|jiàn chéng
+杰作|jié zuò
+兩肩|liǎng jiān
+拱圈|gǒng quān
+合攏|hé lǒng
+納涼|nà liáng
+星群密布|xīng qún mì bù
+無處不在|wú chù bù zài
+艙面|cāng miàn
+眨眼|zhǎ yǎn
+園子裏|yuán zi lǐ
+荒涼|huāng liáng
+敗柳殘荷|bài liǔ cán hé
+稀鬆平常|xī sōng píng cháng
+特徵|tè zhēng
+若干年|ruò gān nián
+隨機應變|suí jī yìng biàn
+音素|yīn sù
+連綴|lián zhuì
+意念|yì niàn
+變化無窮|biàn huà wú qióng
+度假|dù jià
+損失|sǔn shī
+老帥|lǎo shuài
+將軍|jiāng jūn
+初學|chū xué
+否則|fǒu zé
+技術|jì shù
+次要|cì yào
+不假思索|bù jiǎ sī suǒ
+思前想後|sī qián xiǎng hòu
+宮殿|gōng diàn
+蘇州園林|sū zhōu yuán lín
+講究|jiǎng jiu
+迴廊|huí láng
+自然之趣|zì rán zhī qù
+重巒疊嶂|chóng luán dié zhàng
+在乎|zài hu
+絕不雷同|jué bù léi tóng
+任其自然|rèn qí zì rán
+玲瓏|líng lóng
+各色鯉魚|gè sè lǐ yú
+能否|néng fǒu
+事實|shì shí
+嫩柳|nèn liǔ
+翠竹|cuì zhú
+那點兒|nà diǎnr
+地方|dì fang
+那裏|nà lǐ
+目之所及|mù zhī suǒ jí
+綠色|lǜ sè
+萬慮|wàn lǜ
+不冷不熱|bù lěng bù rè
+若干種|ruò gān zhǒng
+和暖|hé nuǎn
+寒冷|hán lěng
+勞作|láo zuò
+百年|bǎi nián
+尊重|zūn zhòng
+開荒料|kāi huāng liào
+杖竿|zhàng gān
+疏漏|shū lòu
+損壞|sǔn huài
+甲骨卜辭|jiǎ gǔ bǔ cí
+春秋左傳|chūn qiū zuǒ zhuàn
+營造|yíng zào
+布穀鳥|bù gǔ niǎo
+簌簌地|sù sù de
+銷聲匿跡|xiāo shēng nì jì
+呈現|chéng xiàn
+衰草連天|shuāi cǎo lián tiān
+風雪載途|fēng xuě zài tú
+草木榮枯|cǎo mù róng kū
+大自然|dà zì rán
+種穀子|zhòng gǔ zi
+草長鶯飛|cǎo zhǎng yīng fēi
+閩西南|mǐn xī nán
+繁盛|fán shèng
+南方|nán fāng
+騷擾|sāo rǎo
+建造|jiàn zào
+糯米飯|nuò mǐ fàn
+粘合劑|nián hé jì
+橘瓣狀|jú bàn zhuàng
+撼動|hàn dòng
+安寧|ān níng
+正楷對聯|zhèng kǎi duì lián
+子孫|zǐ sūn
+自從|zì cóng
+認字|rèn zì
+懸念|xuán niàn
+隨時|suí shí
+東南方|dōng nán fāng
+隔著|gé zhe
+縱貫南北|zòng guàn nán běi
+四季常青|sì jì cháng qīng
+西南部|xī nán bù
+聞名世界|wén míng shì jiè
+樟腦|zhāng nǎo
+鳥語花香|niǎo yǔ huā xiāng
+漫談|màn tán
 淡藍|dàn lán
 坦然|tǎn rán
 彈丸|dàn wán
@@ -198,6 +639,7 @@ var RAW = `漫談|màn tán
 認真|rèn zhēn
 振奮|zhèn fèn
 深沉|shēn chén
+身份|shēn fen
 審問|shěn wèn
 親近|qīn jìn
 盡心|jìn xīn
@@ -208,81 +650,6 @@ var RAW = `漫談|màn tán
 瀕臨|bīn lín
 貧民|pín mín
 辛勤|xīn qín
-天壇|tiān tán
-扳手|bān shǒu
-粘貼|zhān tiē
-開飯|kāi fàn
-爛漫|làn màn
-分針|fēn zhēn
-震中|zhèn zhōng
-吩咐|fēn fù
-人民|rén mín
-彈琴|dàn qín
-海濱|hǎi bīn
-禁止|jìn zhǐ
-勁頭|jìn tóu
-翻譯|fān yì
-根本|gēn běn
-樹林|shù lín
-前線|qián xiàn
-觀察|guān chá
-花園|huā yuán
-春節|chūn jié
-奇觀|qí guān
-觀潮|guān cháo
-鹽官鎮|yán guān zhèn
-晚霞|wǎn xiá
-燃燒|rán shāo
-染成|rǎn chéng
-一旦|yī dàn
-研究|yán jiū
-堅持|jiān chí
-根據|gēn jù
-寒翠橋|hán cuì qiáo
-歡快活潑|huān kuài huó po
-盆地|pén dì
-南部|nán bù
-傳說|chuán shuō
-溫暖|wēn nuǎn
-延伸|yán shēn
-天南地北|tiān nán dì běi
-三山五嶽|sān shān wǔ yuè
-渾身|hún shēn
-完全|wán quán
-震撼|zhèn hàn
-塵埃|chén āi
-團聚|tuán jù
-攤販|tān fàn
-緊急|jǐn jí
-心態|xīn tài
-無限|wú xiàn
-喜歡|xǐ huān
-聯繫|lián xì
-認為|rèn wéi
-坦言|tǎn yán
-身邊|shēn biān
-反射|fǎn shè
-蝙蝠|biān fú
-漫天捲地|màn tiān juǎn dì
-懸掛|xuán guà
-軟綿綿|ruǎn mián mián
-溫柔|wēn róu
-晉祠|jìn cí
-蔭護|yìn hù
-分外|fèn wài
-難老泉|nán lǎo quán
-險惡|xiǎn è
-躍進|yuè jìn
-俯瞰|fǔ kàn
-不安分|bù ān fèn
-欣喜|xīn xǐ
-畫卷|huà juàn
-建築|jiàn zhù
-點染|diǎn rǎn
-不禁|bù jīn
-年紀|nián jì
-看看|kàn kan
-寡淡|guǎ dàn
 上當|shàng dàng
 幫忙|bāng máng
 滄桑|cāng sāng
@@ -297,138 +664,230 @@ var RAW = `漫談|màn tán
 萌生|méng shēng
 豐盛|fēng shèng
 生成|shēng chéng
-風箏|fēng zheng
 猛增|měng zēng
 逞能|chěng néng
 征程|zhēng chéng
-情景|qíng jǐng
 傾聽|qīng tīng
 命令|mìng lìng
-寧靜|níng jìng
 驚醒|jīng xǐng
 零星|líng xīng
 叮嚀|dīng níng
 行徑|xíng jìng
 晶瑩|jīng yíng
+女藍|nǚ lán
 女郎|nǚ láng
+天堂|tiān táng
+扳手|bān shou
 幫手|bāng shou
+上身|shàng shēn
 上升|shàng shēng
+分針|fēn zhēn
+正中|zhèng zhōng
+震中|zhèn zhōng
+人名|rén míng
+不信|bù xìn
+不幸|bù xìng
+映象|yìng xiàng
+張貼|zhāng tiē
+粘貼|zhān tiē
+開飯|kāi fàn
+開放|kāi fàng
+賞光|shǎng guāng
+爛漫|làn màn
+浪漫|làng màn
+讚頌|zàn sòng
+葬送|zàng sòng
+瓜分|guā fēn
+颳風|guā fēng
+同門|tóng mén
+同盟|tóng méng
+吩咐|fēn fù
+花盆|huā pén
+花棚|huā péng
+真誠|zhēn chéng
+心情|xīn qíng
+勁頭|jìn tóu
+鏡頭|jìng tóu
+海濱|hǎi bīn
+海兵|hǎi bīng
+談情|tán qíng
+彈琴|dàn qín
+靜止|jìng zhǐ
+禁止|jìn zhǐ
+翻譯|fān yì
+根本|gēn běn
 風景|fēng jǐng
+樹林|shù lín
 明星|míng xīng
+前線|qián xiàn
 城牆|chéng qiáng
 光明|guāng míng
-英雄|yīng xióng
-老翁|lǎo wēng
-擁有|yōng yǒu
-豐富|fēng fù
-鏡頭|jìng tóu
-靜止|jìng zhǐ
-農曆|nóng lì
-夕陽|xī yáng
-西方|xī fāng
-霞光|xiá guāng
-景色|jǐng sè
-東郊|dōng jiāo
-肇慶市|zhào qìng shì
-宏大|hóng dà
-決定|jué dìng
-輕柔|qīng róu
-王朝|wáng cháo
-構成|gòu chéng
-種植|zhòng zhí
-提供|tí gōng
-證據|zhèng jù
-匆忙|cōng máng
-提升|tí shēng
-老百姓|lǎo bǎi xìng
-中央|zhōng yāng
-光芒|guāng máng
-證明|zhèng míng
-熒光屏|yíng guāng píng
-蒼蠅|cāng ying
-鈴鐺|líng dang
-昂首東望|áng shǒu dōng wàng
-沸騰|fèi téng
-湧來|yǒng lái
-風號浪吼|fēng háo làng hǒu
-緋紅|fēi hóng
-廣漠|guǎng mò
-倒映|dào yìng
-蒼穹|cāng qióng
-屏障|píng zhàng
-蒼勁|cāng jìng
-清澈|qīng chè
-相邀|xiāng yāo
-慷慨|kāng kǎi
-空地|kòng dì
-蹦跳|bèng tiào
-奇景|qí jǐng
-柏洞|bǎi dòng
-聽聽|tīng ting
-終究|zhōng jiū
-濃|nóng
-鼎湖山|dǐng hú shān
-經驗|jīng yàn
-上身|shàng shēn
-印象|yìn xiàng
-人名|rén míng
-心情|xīn qíng
-談情|tán qíng
-浪漫|làng màn
-閃光|shǎn guāng
-天堂|tiān táng
-真誠|zhēn chéng
-錢塘江|qián táng jiāng
-天空|tiān kōng
-壯觀|zhuàng guān
+花園|huā yuán
 群眾|qún zhòng
-人聲鼎沸|rén shēng dǐng fèi
-慶雲寺|qìng yún sì
-安詳|ān xiáng
-誕生|dàn shēng
-寬廣|kuān guǎng
-傳統|chuán tǒng
-中華民族|zhōng huá mín zú
-汴梁|biàn liáng
-場面|chǎng miàn
-年齡|nián líng
-眼睛|yǎn jing
-悶雷滾動|mèn léi gǔn dòng
-顫動|chàn dòng
-奔騰|bēn téng
-滾動|gǔn dòng
-心曠神怡|xīn kuàng shén yí
-鑲嵌|xiāng qiàn
-蓬門|péng mén
-規模驚人|guī mó jīng rén
-萬山叢中|wàn shān cóng zhōng
-呂洞賓|lǚ dòng bīn
-對松山|duì sōng shān
-權當|quán dāng
-萬里長空|wàn lǐ cháng kōng
-煙霧騰騰|yān wù téng téng`;
+英雄|yīng xióng
+春節|chūn jié
+老翁|lǎo wēng
+錢塘江|qián táng jiāng
+稱為|chēng wéi
+奇觀|qí guān
+一年|yì nián
+觀潮|guān cháo
+落山|luò shān
+西方|xī fāng
+天空|tiān kōng
+一片|yí piàn
+霞光|xiá guāng
+簡介|jiǎn jiè
+經濟|jīng jì
+接近|jiē jìn
+解決|jiě jué
+京劇|jīng jù
+基金|jī jīn
+積極|jī jí
+全球|quán qiú
+齊全|qí quán
+請求|qǐng qiú
+侵權|qīn quán
+前期|qián qī
+情趣|qíng qù
+欠缺|qiàn quē
+形象|xíng xiàng
+休閒|xiū xián
+學校|xué xiào
+相信|xiāng xìn
+信息|xìn xī
+心緒|xīn xù
+謝謝|xiè xie
+自述|zì shù
+機杼|jī zhù
+資助|zī zhù
+靈機|líng jī
+臨淄|lín zī
+臍帶|qí dài
+磁帶|cí dài
+祈雨|qí yǔ
+詞語|cí yǔ
+俠氣|xiá qì
+瑕疵|xiá cī
+稀奇|xī qí
+思琪|sī qí
+西瓜|xī guā
+洗完|xǐ wán
+死亡|sǐ wáng
+延續|yán xù
+惱怒|nǎo nù
+難弄|nán nòng
+拿捏|ná niē
+南寧|nán níng
+農奴|nóng nú
+聯絡|lián luò
+力量|lì liàng
+利率|lì lǜ
+流量|liú liàng
+瀏覽|liú lǎn
+眼內|yǎn nèi
+眼淚|yǎn lèi
+無奈|wú nài
+無賴|wú lài
+送你|sòng nǐ
+送禮|sòng lǐ
+姑娘|gū niang
+估量|gū liáng
+大怒|dà nù
+大陸|dà lù
+男子|nán zǐ
+籃子|lán zi
+水牛|shuǐ niú
+水流|shuǐ liú
+留念|liú niàn
+留戀|liú liàn
+女客|nǚ kè
+旅客|lǚ kè
+難住|nán zhù
+攔住|lán zhù
+造就|zào jiù
+照舊|zhào jiù
+資源|zī yuán
+支援|zhī yuán
+阻力|zǔ lì
+主力|zhǔ lì
+栽花|zāi huā
+摘花|zhāi huā
+增幅|zēng fú
+魚刺|yú cì
+魚翅|yú chì
+擦手|cā shǒu
+插手|chā shǒu
+新村|xīn cūn
+新春|xīn chūn
+春裝|chūn zhuāng
+村莊|cūn zhuāng
+重新|chóng xīn
+從新|cóng xīn
+肅立|sù lì
+豎立|shù lì
+近似|jìn sì
+盡是|jìn shì
+散開|sàn kāi
+閃開|shǎn kāi
+四十|sì shí
+撒手|sā shǒu
+殺手|shā shǒu
+組裝|zǔ zhuāng
+雜質|zá zhì
+栽種|zāi zhòng
+暫住|zàn zhù
+資質|zī zhì
+最終|zuì zhōng
+張嘴|zhāng zuǐ
+壯族|zhuàng zú
+中子|zhōng zǐ
+正宗|zhèng zōng
+摺子|zhé zi
+正直|zhèng zhí
+長者|zhǎng zhě
+真正|zhēn zhèng
+周轉|zhōu zhuǎn
+著重|zhuó zhòng
+招致|zhāo zhì`;
 
-function classify(py){
-  var f=false,b=false;
+/* ---------- 分類規則（依拼音自動判斷） ---------- */
+function baseOf(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function classify(py,cid){
+  var a=false,b=false;
   py.split(/\s+/).forEach(function(s){
-    var t=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-    if(/ng$/.test(t)) b=true; else if(/n$/.test(t)) f=true;
+    var t=baseOf(s);
+    if(cid==="nasal"){
+      if(t.length>2&&/r$/.test(t))t=t.slice(0,-1);   // 兒化音
+      if(/ng$/.test(t))b=true; else if(/n$/.test(t))a=true;
+    }else if(cid==="zc"){
+      if(/^(zh|ch|sh|r)/.test(t))b=true; else if(/^[zcs]/.test(t))a=true;
+    }else if(cid==="zj"){
+      if(/^(zh|ch|sh)/.test(t)){}
+      else if(/^[zcs]/.test(t))a=true; else if(/^[jqx]/.test(t))b=true;
+    }else if(cid==="nl"){
+      if(/^n/.test(t))a=true; else if(/^l/.test(t))b=true;
+    }
   });
-  return f&&b?"both":(f?"front":(b?"back":null));
+  return a&&b?"both":(a?"a":(b?"b":null));
 }
 var ALL=[],seen={};
 RAW.split("\n").forEach(function(l){
-  var p=l.split("|"); if(p.length<2||seen[p[0]])return;
-  var k=classify(p[1].trim()); if(!k)return;
-  seen[p[0]]=1; ALL.push({hz:p[0].trim(),py:p[1].trim(),type:k});
+  var p=l.split("|"); if(p.length<2)return;
+  var hz=p[0].trim(),py=p[1].trim();
+  if(!hz||!py||seen[hz])return;
+  seen[hz]=1; ALL.push({hz:hz,py:py});
 });
 
 var CATS=[
-  {id:"zc",name:"平舌音與翹舌音",ready:false},
-  {id:"zj",name:"平舌音與舌面音",ready:false},
-  {id:"nl",name:"鼻音與邊音",ready:false},
+  {id:"zc",name:"平舌音與翹舌音",ready:true,boxes:[
+    {key:"a",name:"🐢 平舌音"},{key:"b",name:"🐦 翹舌音"},{key:"both",name:"🌈 兩者均有"}]},
+  {id:"zj",name:"平舌音與舌面音",ready:true,boxes:[
+    {key:"a",name:"🐢 平舌音"},{key:"b",name:"🦋 舌面音"},{key:"both",name:"🌈 兩者均有"}]},
+  {id:"nl",name:"鼻音與邊音",ready:true,boxes:[
+    {key:"a",name:"👃 鼻音"},{key:"b",name:"👅 邊音"},{key:"both",name:"🌈 兩者均有"}]},
   {id:"nasal",name:"前鼻韻母和後鼻韻母",ready:true,boxes:[
-    {key:"front",name:"🐣 前鼻韻母"},{key:"back",name:"🐥 後鼻韻母"},{key:"both",name:"🌈 兩者均有"}]},
+    {key:"a",name:"🐣 前鼻韻母"},{key:"b",name:"🐥 後鼻韻母"},{key:"both",name:"🌈 兩者均有"}]},
   {id:"rand",name:"隨機",ready:true}
 ];
 
@@ -502,7 +961,7 @@ function pop(txt){
 }
 
 /* ---------- 遊戲 ---------- */
-var cat=null,words=[],placed=0,selected=null,played=[];
+var cat=null,real=null,words=[],placed=0,selected=null,played=[];
 var LETTERS="ABCDEFGHI";
 
 function renderCats(){
@@ -519,11 +978,17 @@ function show(id){["game","done","review"].forEach(function(x){$(x).classList.to
 
 function start(c){
   cat=c;
-  var real=c.id==="rand"?CATS.filter(function(x){return x.ready&&x.id!=="rand"})[0]:c;
-  words=shuffle(ALL).slice(0,9).map(function(w){return {hz:w.hz,py:w.py,type:w.type}});
+  if(c.id==="rand"){
+    var list=CATS.filter(function(x){return x.id!=="rand"&&x.ready});
+    real=list[Math.floor(Math.random()*list.length)];
+  }else real=c;
+  var pool=[];
+  ALL.forEach(function(w){var t=classify(w.py,real.id);if(t)pool.push({hz:w.hz,py:w.py,type:t})});
+  words=shuffle(pool).slice(0,9);
   placed=0;selected=null;played=[];
   renderCats();
-  $("hint").textContent="點詞卡翻開，讀出詞語，再把詞卡放進正確的盒子：先點一下詞卡選中，再點盒子；也可以按住詞卡拖到盒子。";
+  $("hint").textContent=(c.id==="rand"?"本局類別：「"+real.name+"」。":"")+
+    "點詞卡翻開，讀出詞語，再把詞卡放進正確的盒子：先點一下詞卡選中，再點盒子；也可以按住詞卡拖到盒子。";
   var grid=$("grid");grid.innerHTML="";
   words.forEach(function(w,i){grid.appendChild(makeSlot(w,i))});
   var boxes=$("boxes");boxes.innerHTML="";
@@ -664,11 +1129,10 @@ function finish(){
 
 function review(){
   var list=$("rvList");list.innerHTML="";
-  var names={front:"🐣 前鼻韻母",back:"🐥 後鼻韻母",both:"🌈 兩者均有"};
-  ["front","back","both"].forEach(function(k){
-    var items=played.filter(function(w){return w.type===k});
+  real.boxes.forEach(function(bx){
+    var items=played.filter(function(w){return w.type===bx.key});
     if(!items.length)return;
-    var g=el("div","rv-group");g.appendChild(el("h3",null,names[k]));
+    var g=el("div","rv-group");g.appendChild(el("h3",null,bx.name));
     items.forEach(function(w){
       var r=el("div","rv-row"),t=el("div","w");
       t.appendChild(el("span","pinyin",w.py));t.appendChild(el("b",null,w.hz));
@@ -682,7 +1146,7 @@ function review(){
 }
 
 function again(){
-  cat=null;words=[];played=[];selected=null;
+  cat=null;real=null;words=[];played=[];selected=null;
   show("none");$("hint").textContent="請先選擇一個類別 👆";renderCats();window.scrollTo(0,0);
 }
 $("again").onclick=again;$("again2").onclick=again;$("readBtn").onclick=review;
